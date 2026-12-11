@@ -1,8 +1,9 @@
 # Docker Deploy NodeBunPy
 
 ![Static Badge](https://img.shields.io/badge/License-Mulan_PSL_v2-_)
-![Static Badge](https://img.shields.io/badge/NodeJS-V24_.22_.1-_)
-![Static Badge](https://img.shields.io/badge/BunJS-V1_.4_.3-_)
+![Static Badge](https://img.shields.io/badge/NodeJS-V24_.24_.0-_)
+![Static Badge](https://img.shields.io/badge/BunJS-V1_.4_.5-_)
+![Static Badge](https://img.shields.io/badge/pnpm-Latest-__?style=flat)
 ![Static Badge](https://img.shields.io/badge/ElectronJS-V42_.4_.1-_)
 ![Static Badge](https://img.shields.io/badge/Python3-Latest-__?style=flat)
 ![Static Badge](https://img.shields.io/badge/OS-Alpine_3.24-_?style=flat)
@@ -21,7 +22,7 @@ A Docker-based deployment toolkit that supports **Node.js**, **Bun**, and **Pyth
 ### Security
 
 - **CVE-2026-111497** (HIGH) — Out-of-bounds write in the Node.js Brotli decoder that can allow remote code execution, affecting Node.js 22.x, 24.x, and 26.x. Fixed in Node.js 22.23.4 / 24.22.1 / 26.12.1 ([Node.js October 2026 security releases](https://nodejs.org/en/blog/vulnerability/october-2026-security-releases)).
-  This image builds on Node.js **24.22.1**, so it is not affected. Keep `TAG` at `24.22.1` or newer.
+  This image builds on Node.js **24.24.0**, so it is not affected. Keep `TAG` at `24.22.1` or newer.
 
 ## Quick Start
 
@@ -43,8 +44,8 @@ Edit `.env` to set your desired versions:
 | Variable | Description     | Default                   |
 | -------- | --------------- | ------------------------- |
 | `IMG`    | Image name      | `alpine-nodebunpy-deploy` |
-| `TAG`    | Node.js version | `24.22.1`                 |
-| `ARG1`   | Bun version     | `1.4.3`                   |
+| `TAG`    | Node.js version | `24.24.0`                 |
+| `ARG1`   | Bun version     | `1.4.5`                   |
 
 ### 2. Build the image
 

@@ -20,8 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add `lsiown` script instead downloand from linuxserver.io due to github not found issue. Completed on 2026-07-09
 - Upgrade nodejs version to 24.22.1 and bun.js version to 1.4.3. Completed on 2026-10-22
 - Upgrade base image from Alpine 3.22 to Alpine 3.24. Completed on 2026-10-22
+- Add `pnpm` to the image, installed through npm because Alpine's pnpm package depends on nodejs. The deploy helper installs projects that name no package manager with pnpm by default. Completed on 2026-12-11
+- Upgrade nodejs version to 24.24.0 and bun.js version to 1.4.5. Completed on 2026-12-11
 
 ### Changed
+
+- Container startup dependency install (`init-project-config`) switched from `bun install --linker hoisted --no-save --no-lockfile` to pnpm: `pnpm install --node-linker=hoisted --config.lockfile=false --config.save=false --config.strict-dep-builds=false` — the same flags the helper uses, so both install paths grow the same hoisted tree. Completed on 2026-12-11
 
 ### Deprecated
 

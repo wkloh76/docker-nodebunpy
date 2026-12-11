@@ -228,17 +228,32 @@ RUN apk --no-cache add ca-certificates curl dirmngr gpg gpg-agent unzip openssl 
     && bun --version
 
 # Install uv for python instead pip3 and pip
-RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
+    mv /root/.local/bin/uv /usr/local/bin/uv && \
+    mv /root/.local/bin/uvx /usr/local/bin/uvx && \
+    chmod +x /usr/local/bin/uv /usr/local/bin/uvx && \
+    rm -rf /root/.local
+
+# Install pnpm through npm: Alpine's own pnpm package depends on nodejs, which would put a second
+# Node next to the pinned one above. The helper installs projects that name no package manager
+# with pnpm by default, so the image has to carry it.
+RUN npm install -g pnpm && \
+    npm cache clean --force && \
+    pnpm --version
 
 # add local files
 COPY root/ /
-COPY scripts/ /scripts
+COPY scripts/app.js scripts/app.py /scripts/
 
-RUN \
-  bun build /scripts/install_module.js --compile --outfile /usr/local/bin/helper && \
-  chmod +x /usr/local/bin/helper && \
-  rm -rf \
-    /scripts/install_module.js
+# Helper binary from Gitea package registry (URL via build arg, credentials via build secret)
+ARG HELPER_BASE_URL
+ARG HELPER_VERSION
+RUN --mount=type=secret,id=gitea_cred \
+  curl -fsSL -u "$(cat /run/secrets/gitea_cred)" \
+    "${HELPER_BASE_URL}/${HELPER_VERSION}/helper_oricommjs-linux-x64" \
+    -o /usr/local/bin/helper \
+  && chmod +x /usr/local/bin/helper \
+  && which helper
 
 # ports
 EXPOSE 3000-3001

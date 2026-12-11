@@ -6,8 +6,6 @@ SYNO=${SYNO:-false}
 FPYVENV="/app/pyvenv"
 RTXT="/app/requirements.txt"
 
-source ${HOME}/.local/bin/env
-
 GL="NO" 
 if [[ ! -z ${PYVENV} ]];then
   GL=$PYVENV  
@@ -36,13 +34,13 @@ if [[ ! -d ${NMODULES} ]] && [[ -f ${PJSON} ]]; then
       chown -R ${PUID}:${PGID} /app/node_modules
       echo "Install nodepath done!"
     else
-      cd /app &&  bun install  --linker hoisted --no-save --no-lockfile && chown -R ${PUID}:${PGID} node_modules
+      cd /app &&  pnpm install  --node-linker=hoisted --config.lockfile=false --config.save=false --config.strict-dep-builds=false && chown -R ${PUID}:${PGID} node_modules
     fi    
   else
     if $SYNO ; then
       helper --proc=install --dir="/app" --target="/app"
     else
-      cd /app &&  bun install  --linker hoisted --no-save --no-lockfile
+      cd /app &&  pnpm install  --node-linker=hoisted --config.lockfile=false --config.save=false --config.strict-dep-builds=false
     fi    
   fi
   echo "Install node_modules done!"
